@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reasoning Agent</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: linear-gradient(135deg, #f7f1ff 0%, #eef7ff 60%, #e7f9f2 100%);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #d9e2ec;
+      --accent: #2563eb;
+      --accent-2: #10b981;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 12px;
+      width: 340px;
+      background: var(--bg);
+      color: var(--text);
+      background-attachment: fixed;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 8px 0;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 80px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      resize: vertical;
+      background: var(--card);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    button {
+      padding: 8px 12px;
+      margin-right: 6px;
+      margin-top: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    }
+    button.secondary {
+      background: #e0f4ec;
+      color: var(--text);
+      border-color: #c4e9dc;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.15);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    }
+    button.secondary:hover {
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+    }
+    #status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .panel {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      color: var(--text);
+      letter-spacing: 0.1px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+    .label {
+      color: var(--muted);
+    }
+    .value {
+      color: var(--text);
+      text-align: right;
+      margin-left: 8px;
+      word-break: break-word;
+    }
+    #tracePanel {
+      margin-top: 8px;
+      max-height: 200px;
+      overflow: auto;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 12px;
+      background: #0c1f38;
+      color: #d6eaff;
+      padding: 8px;
+      border-radius: 10px;
+      display: none;
+      white-space: pre-wrap;
+      border: 1px solid #12345a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Reasoning Agent</h1>
+  <textarea id="queryInput" placeholder="Ask about AI agents, search, Chrome extensions..."></textarea>
+  <div>
+    <button id="runBtn">Run Agent</button>
+    <button id="toggleTraceBtn" class="secondary">Show Trace</button>
+  </div>
+  <div id="status">Enter a query to run the agent.</div>
+
+  <div class="panel">
+    <h2>Result</h2>
+    <div class="row"><span class="label">Best text:</span><span class="value" id="bestText">—</span></div>
+    <div class="row"><span class="label">Score:</span><span class="value" id="bestScore">—</span></div>
+    <div class="row"><span class="label">Source:</span><span class="value" id="bestSource">—</span></div>
+    <div class="row"><span class="label">Planner:</span><span class="value" id="plannerDecision">—</span></div>
+    <div class="row"><span class="label">Used fallback:</span><span class="value" id="usedFallback">—</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Trace</h2>
+    <div id="tracePanel"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

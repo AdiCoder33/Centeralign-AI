@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Reasoning Agent Orchestrator",
+  "description": "Rule-based reasoning agent with local search and optional Pinecone stub.",
+  "version": "1.0.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reasoning Agent"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage"
+  ]
+}
